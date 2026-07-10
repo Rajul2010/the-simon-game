@@ -1,55 +1,66 @@
-body{
-    background-color: #011F3F;
-    text-align: center;
+body {
+  background-color: #011f3f;
+  text-align: center;
+  overflow: hidden;
+  touch-action: manipulation;
 }
 
-h1{
-    color:#FEF2BF;
-    font-family: "Press Start 2P", system-ui;
-    font-weight: 900;
-    font-size: 3rem;
-    margin-top: 100px;
-    margin-bottom: 100px;
+h1 {
+  color: #fef2bf;
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  margin: 40px 20px;
+  line-height: 1.4;
 }
 
-main{
-   
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-   height: 500px;
-    width: 500px;
-    margin: auto;
+main {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+
+  width: min(90vw, 500px);
+  aspect-ratio: 1;
+  margin: auto;
 }
 
-button{
-    height:200px;
-    width:200px;
-    border: 10px solid black;
-    border-radius: 50px;
+button {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 10px solid black;
+  border-radius: 25px;
+}
+.green {
+  background-color: green;
 }
 
-.green{
-    background-color: green;
+.red {
+  background-color: red;
 }
 
-.red{
-    background-color: red;
+.yellow {
+  background-color: yellow;
 }
 
-.yellow{
-    background-color: yellow;
+.blue {
+  background-color: blue;
 }
 
-.blue{
-    background-color: blue;
+.pressed {
+  box-shadow: 0 0 10px rgb(152, 150, 150);
+  opacity: 0;
 }
 
-.pressed{
-    box-shadow: 0 0 10px rgb(152, 150, 150);
-    opacity: 0;
+.wrong {
+  background-color: red;
 }
+@media (max-width: 600px) {
+  main {
+    width: 90vw;
+  }
 
-.wrong{
-    background-color: red;
+  button {
+    border-width: 6px;
+    border-radius: 18px;
+  }
 }
