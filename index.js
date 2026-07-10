@@ -10,12 +10,17 @@ const sounds = {
   yellow: new Audio("sounds/yellow.mp3"),
   wrong: new Audio("sounds/wrong.mp3"),
 };
+Object.values(sounds).forEach((sound) => {
+  sound.preload = "auto";
+});
 
 $(document).on("click touchstart", function () {
   if (!started) {
     $("h1").text("Level 0");
-    nextSequence();
     started = true;
+    setTimeout(function () {
+      nextSequence();
+    }, 150);
   }
 });
 
