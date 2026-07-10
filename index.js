@@ -4,7 +4,7 @@ var userClickedPattern = [];
 var started = false;
 var level = 0;
 
-$(#title).on("click touchstart", function () {
+$(document).on("click touchstart", function () {
   if (!started) {
     $("h1").text("Level 0");
     nextSequence();
