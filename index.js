@@ -3,6 +3,13 @@ var gamePattern = [];
 var userClickedPattern = [];
 var started = false;
 var level = 0;
+const sounds = {
+  red: new Audio("sounds/red.mp3"),
+  blue: new Audio("sounds/blue.mp3"),
+  green: new Audio("sounds/green.mp3"),
+  yellow: new Audio("sounds/yellow.mp3"),
+  wrong: new Audio("sounds/wrong.mp3"),
+};
 
 $(document).on("click touchstart", function () {
   if (!started) {
@@ -26,7 +33,7 @@ function checkAnswer(currentLevel) {
     if (userClickedPattern.length === gamePattern.length) {
       setTimeout(function () {
         nextSequence();
-      }, 1000);
+      }, 500);
     }
   } else {
     $("h1").text("Game Over");
@@ -38,7 +45,7 @@ function checkAnswer(currentLevel) {
     }, 500);
 
     setTimeout(function () {
-      $("h1").text("Tap Anywhere to Restart");
+      $("h1").text(" ▶ Tap Here to Restart");
       startOver();
     }, 1000);
   }
@@ -62,19 +69,16 @@ function nextSequence() {
   console.log(gamePattern);
 }
 
-function makeSound(button) {
-  var sound = new Audio("sounds/" + button + ".mp3");
-  sound.play();
+function makeSound(color) {
+  sounds[color].currentTime = 0;
+  sounds[color].play();
 }
 
 function animateButton(button) {
-  $("." + button)
-    .fadeOut(100)
-    .fadeIn(100);
   $("." + button).addClass("pressed");
   setTimeout(function () {
     $("." + button).removeClass("pressed");
-  }, 100);
+  }, 80);
 }
 
 // $(".green").on("click",function(){
